@@ -1,8 +1,6 @@
 function createGreeting (firstName: string, lastName: string, timeOfDay: string): string {
     function formatName(firstName: string, lastName: string): string {
-        const res = `${firstName} ${lastName}`;
-
-        return res;
+        return `${firstName} ${lastName}`;
     }
 
     function getGreeting(timeOfDay: string): string {
