@@ -1,11 +1,11 @@
 function createGreeting (firstName: string, lastName: string, timeOfDay: string): string {
-    const formattedName = function formatName(firstName: string, lastName: string): string {
+    function formatName(firstName: string, lastName: string): string {
         const res = `${firstName} ${lastName}`;
 
         return res;
     }
 
-    let greeting = function getGreeting(timeOfDay: string): string {
+    function getGreeting(timeOfDay: string): string {
         let res = ""
 
         if (timeOfDay === "morning") {
@@ -21,7 +21,7 @@ function createGreeting (firstName: string, lastName: string, timeOfDay: string)
         return res;
     }
 
-    const finalGreeting = `${formattedName}, ${greeting}`;
+    const finalGreeting = `${formatName(firstName, lastName)}, ${getGreeting(timeOfDay)}`;
 
     return finalGreeting;
 }

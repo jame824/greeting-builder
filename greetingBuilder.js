@@ -1,10 +1,10 @@
 "use strict";
 function createGreeting(firstName, lastName, timeOfDay) {
-    const formattedName = function formatName(firstName, lastName) {
+    function formatName(firstName, lastName) {
         const res = `${firstName} ${lastName}`;
         return res;
-    };
-    let greeting = function getGreeting(timeOfDay) {
+    }
+    function getGreeting(timeOfDay) {
         let res = "";
         if (timeOfDay === "morning") {
             res = "Good morning";
@@ -19,8 +19,8 @@ function createGreeting(firstName, lastName, timeOfDay) {
             throw new Error("Must be a valid timeOfDay");
         }
         return res;
-    };
-    const finalGreeting = `${formattedName}, ${greeting}`;
+    }
+    const finalGreeting = `${formatName(firstName, lastName)}, ${getGreeting(timeOfDay)}`;
     return finalGreeting;
 }
 console.log(createGreeting('Ava', 'Stone', 'morning'));
